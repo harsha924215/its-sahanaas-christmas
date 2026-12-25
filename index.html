@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>it’s sahanaa’s christmas</title>
+<meta name="claude:search" content="An animated Christmas party web page with lo-fi carols, a snowman builder, a tap game defending a house from sneaky burglars, a Christmas movie picker and a wish tree. Gen Z aesthetic with falling snow and string lights.">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Space+Grotesk:wght@400;700&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#e7f0ff;--bg2:#ffe3f2;--ink:#1b2147;--card:#ffffffc4;--line:#1b21472b;--flake:#83a9f5;--a:#c92859;--b:#0b7a60;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#080c24;--bg2:#2a1052;--ink:#f4f6ff;--card:#ffffff12;--line:#ffffff2e;--flake:#fff;--a:#ff6b9d;--b:#62f5c6;color-scheme:dark}}
+:root[data-theme="dark"]{--bg1:#080c24;--bg2:#2a1052;--ink:#f4f6ff;--card:#ffffff12;--line:#ffffff2e;--flake:#fff;--a:#ff6b9d;--b:#62f5c6;color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;font:16px/1.5 'Space Grotesk',system-ui,sans-serif;color:var(--ink);background:linear-gradient(165deg,var(--bg1),var(--bg2)) fixed;overflow-x:hidden}
+*{box-sizing:border-box}[hidden]{display:none!important}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:9}
+.lights{display:flex;justify-content:space-around;border-top:2px solid var(--line)}
+.lights i{width:10px;height:15px;border-radius:50%;background:var(--c);box-shadow:0 0 14px 3px var(--c);animation:tw 1.4s infinite alternate}
+@keyframes tw{to{opacity:.25}}
+main{max-width:720px;margin:auto;padding:0 16px 40px;text-align:center}
+h1{font:800 clamp(2rem,11vw,5rem)/1.05 'Unbounded',sans-serif;margin:56px 0 12px;background:linear-gradient(90deg,var(--a),var(--b),var(--a));background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 5s linear infinite}
+@keyframes flow{to{background-position:200%}}
+h2{font:500 1.35rem/1.25 'Unbounded',sans-serif;margin:0 0 8px}
+.hand{font:700 1.7rem 'Caveat',cursive;margin:8px}
+section{margin-top:64px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:22px 14px;backdrop-filter:blur(8px)}
+button,.chip,input{font:700 .95rem 'Space Grotesk',sans-serif;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:99px;padding:10px 16px;margin:4px;cursor:pointer;text-decoration:none;display:inline-block}
+button:hover,.chip:hover{border-color:var(--a);transform:translateY(-2px) rotate(-1deg)}
+.track-list{display:grid;gap:10px;margin:18px auto 0;max-width:560px;text-align:left}
+.track{display:grid;gap:6px;padding:12px 14px;border:1px solid var(--line);border-radius:18px;background:var(--card)}
+.track strong{font-size:.98rem}
+.track audio{width:100%;height:40px}
+:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+#hud{position:sticky;top:env(safe-area-inset-top,0px);z-index:8;padding:8px 16px;background:var(--bg1);font-weight:700;text-align:center}
+#hud div{height:6px;background:var(--line);border-radius:9px;margin-top:4px}
+#hud i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,var(--a),var(--b));transition:width .6s}
+#sleigh{position:fixed;top:14%;left:0;font-size:2.2rem;white-space:nowrap;pointer-events:none;z-index:7;animation:fly 18s linear infinite}
+@keyframes fly{0%{transform:translate(110vw,0)}25%{transform:translate(50vw,-30px)}50%{transform:translate(-300px,10px)}100%{transform:translate(-300px,10px)}}
+#viz{width:100%;height:60px}
+svg{max-width:100%;touch-action:manipulation}
+#man{touch-action:none;width:300px}
+.p{display:none}.p.on{display:inline;animation:pop .4s}
+@keyframes pop{from{opacity:0}}
+.drag{cursor:grab}
+#arena{position:relative;height:320px;border-radius:20px;border:2px dashed var(--line);overflow:hidden;touch-action:manipulation}
+#home{position:absolute;left:50%;top:50%;translate:-50% -50%;font-size:4rem}
+#arena .bad{position:absolute;translate:-50% -50%;font-size:2.3rem;background:none;border:0;padding:6px;margin:0;transform:none}
+#movie{font:800 1.6rem 'Unbounded',sans-serif;min-height:120px;display:grid;place-content:center}
+#tree circle{cursor:pointer;animation:tw 1s infinite alternate}
+input{cursor:text;width:min(100%,300px)}
+#train{font-size:2rem;white-space:nowrap;animation:choo 14s linear infinite;width:max-content}
+@keyframes choo{from{transform:translateX(100vw)}to{transform:translateX(-100vw)}}
+body::before{content:'';position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg1);z-index:10}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}#sleigh{display:none}}
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+<div id="hud">side quests <span id="count">0/4</span><div><i></i></div></div>
+<div class="lights" id="lights"></div>
+<div id="sleigh" aria-hidden="true">🦌🦌🦌🛷🎅🎁</div>
+<main>
+<h1>it’s<br>sahanaa’s<br>christmas</h1>
+<p class="hand">it’s giving snow globe. no thoughts, just cocoa ☕</p>
+<p id="when"></p>
+<a class="chip" href="#mix">🎧 start the vibes</a><a class="chip" href="#q1">⛄ do side quests</a>
+
+<section id="mix" class="box">
+<h2>lo-fi sleigh mix</h2>
+<p>old carols, new beat, cooked live in your browser</p>
+<canvas id="viz" width="600" height="60"></canvas>
+<button data-song="0">🔔 jingle bells</button><button data-song="1">🌿 deck the halls</button><button data-song="2">🎄 we wish you</button><button data-song="-1">⏸ stop</button>
+<p>the certified bops — press play for the full songs 🎶</p>
+<div class="track-list" aria-label="Christmas songs">
+<div class="track"><strong>🎁 Last Christmas — Wham!</strong><audio controls preload="none" src="audio/last-christmas.m4a">Your browser does not support audio playback.</audio></div>
+<div class="track"><strong>🎄 All I Want for Christmas Is You — Mariah Carey</strong><audio controls preload="none" src="audio/all-i-want-for-christmas-is-you.m4a">Your browser does not support audio playback.</audio></div>
+<div class="track"><strong>🎅 Santa Tell Me — Ariana Grande (Naughty Version)</strong><audio controls preload="none" src="audio/santa-tell-me.m4a">Your browser does not support audio playback.</audio></div>
+<div class="track"><strong>✨ Underneath the Tree — Kelly Clarkson</strong><audio controls preload="none" src="audio/underneath-the-tree.m4a">Your browser does not support audio playback.</audio></div>
+<div class="track"><strong>💌 Nonsense — Sabrina Carpenter</strong><audio controls preload="none" src="audio/nonsense.m4a">Your browser does not support audio playback.</audio></div>
+</div>
+</section>
+
+<section id="q1" class="box">
+<h2>quest 1: drip out your snowman</h2>
+<p>stack 3 snowballs, add 3 fits, then drag them into place</p>
+<svg id="man" viewBox="0 0 200 240" role="img" aria-label="your snowman">
+<ellipse cx="100" cy="228" rx="90" ry="10" fill="#bcd3ff"/>
+<g fill="#fff" stroke="#9db8ee" stroke-width="2"><circle class="p ball" cx="100" cy="185" r="44"/><circle class="p ball" cx="100" cy="120" r="32"/><circle class="p ball" cx="100" cy="68" r="26"/></g>
+<g class="p drag" id="arms" stroke="#8a5a3b" stroke-width="5" fill="none" stroke-linecap="round"><path d="M72 118L30 92m12 8l-2-18M128 118l42-26m-12 8l2-18"/></g>
+<g class="p drag" id="face" fill="#222"><circle cx="90" cy="62" r="4"/><circle cx="110" cy="62" r="4"/><path d="M87 80q13 10 26 0" stroke="#222" stroke-width="3" fill="none"/></g>
+<path class="p drag" id="nose" d="M99 68l28 6-28 5z" fill="#ff8a2a"/>
+<g class="p drag" id="scarf" fill="#e0315f"><rect x="74" y="88" width="52" height="12" rx="6"/><rect x="108" y="94" width="13" height="36" rx="5"/></g>
+<g class="p drag" id="shades" fill="#111"><rect x="78" y="55" width="19" height="13" rx="5"/><rect x="103" y="55" width="19" height="13" rx="5"/><path d="M96 59h9" stroke="#111" stroke-width="3"/></g>
+<g class="p drag" id="hat"><path d="M74 46Q96-2 136 30L118 34l6 12z" fill="#e0315f"/><rect x="70" y="42" width="60" height="11" rx="5" fill="#fff" stroke="#9db8ee"/><circle cx="137" cy="31" r="8" fill="#fff" stroke="#9db8ee"/></g>
+</svg><br>
+<button id="ball">❄️ add snowball</button><button data-p="face">😊 face</button><button data-p="nose">🥕 nose</button><button data-p="arms">🌿 arms</button><button data-p="scarf">🧣 scarf</button><button data-p="hat">🎅 hat</button><button data-p="shades">🕶️ shades</button><button id="drip">✨ drip check</button>
+<p class="hand" id="dripOut" aria-live="polite"></p>
+</section>
+
+<section class="box">
+<h2>quest 2: defend the crib</h2>
+<p>home alone energy. tap the sneaky 🥷 before they reach the house. bonk 10 to win.</p>
+<p id="stat" aria-live="polite">30s · 3 lives · 0 bonks</p>
+<div id="arena"><div id="home">🏠</div></div>
+<button id="go">🚨 start the chaos</button>
+</section>
+
+<section class="box">
+<h2>quest 3: movie night roulette</h2>
+<p>the whole page changes colors to match your pick</p>
+<div id="movie" aria-live="polite">🍿 ready?</div>
+<p id="blurb"></p>
+<button id="spin">🎰 spin it</button>
+</section>
+
+<section class="box">
+<h2>quest 4: manifest it on the tree</h2>
+<svg id="tree" viewBox="0 0 200 220" width="300" role="img" aria-label="wish tree"><path fill="#14805e" d="M100 22L150 82H128L170 137H142L185 195H15L58 137H30L72 82H50Z"/><rect x="88" y="195" width="24" height="24" fill="#8a5a3b"/><text x="100" y="24" text-anchor="middle" font-size="24">⭐</text></svg>
+<p class="hand" id="wishText">tap an ornament to read it</p>
+<input id="wish" maxlength="80" placeholder="your wish, bestie" aria-label="your wish"><button id="hang">🔮 hang it</button>
+<button id="send" hidden>📮 send to the public wall</button>
+</section>
+
+<section class="box" id="finale" hidden>
+<h2>🏆 main character unlocked</h2>
+<p class="hand">all quests done. your aura is +1000 and you’re on the nice list. merry christmas, sahanaa!</p>
+</section>
+<section aria-hidden="true"><div id="train">🚂🚃🎁🚃☕🚃🎄</div></section>
+<p>made with ❤️, cocoa and zero sleep</p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],R=Math.random;
+const party=o=>window.confetti&&confetti({particleCount:110,spread:90,origin:{y:.7},disableForReducedMotion:true,...o});
+const done=new Set();
+function quest(n){if(done.has(n))return;done.add(n);party();$('#count').textContent=done.size+'/4';$('#hud i').style.width=done.size*25+'%';
+ if(done.size==4){$('#finale').hidden=false;setTimeout(()=>$('#finale').scrollIntoView(),900);for(let k=1;k<12;k++)setTimeout(()=>party({origin:{x:R(),y:R()*.6}}),k*250)}}
+
+const now=new Date(),xm=now.getMonth()==11&&now.getDate()==25;
+let next=new Date(now.getFullYear(),11,25);if(now>next)next.setFullYear(now.getFullYear()+1);
+$('#when').textContent=xm?'🎄 it’s literally today. act accordingly.':'⏳ '+Math.ceil((next-now)/864e5)+' sleeps till christmas';
+['#ff4d6d','#ffd166','#06d6a0','#4cc9f0'].concat(Array(10).fill()).forEach((_,i)=>{if(i>11)return;const l=document.createElement('i');l.style.setProperty('--c',['#ff4d6d','#ffd166','#06d6a0','#4cc9f0'][i%4]);l.style.animationDelay=i%4*.3+'s';$('#lights').append(l)});
+
+// snow that dodges your finger
+const cv=$('#snow'),g=cv.getContext('2d');let mx=-999,my=-999;
+const size=()=>{cv.width=innerWidth;cv.height=innerHeight};size();addEventListener('resize',size);
+addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY});
+const F=Array.from({length:130},()=>({x:R()*innerWidth,y:R()*innerHeight,r:R()*2.5+1,s:R()+.4,p:R()*6}));
+(function snow(t=0){g.clearRect(0,0,cv.width,cv.height);g.fillStyle=getComputedStyle(document.documentElement).getPropertyValue('--flake');
+ for(const f of F){f.y+=f.s;f.x+=Math.sin(t/900+f.p)*.4;const dx=f.x-mx,dy=f.y-my,d=Math.hypot(dx,dy)||1;if(d<90){f.x+=dx/d*3;f.y+=dy/d*3}
+ if(f.y>cv.height){f.y=-5;f.x=R()*cv.width}g.beginPath();g.arc(f.x,f.y,f.r,0,7);g.fill()}requestAnimationFrame(snow)})();
+
+// lo-fi synth: public-domain carols
+const SONGS=[
+ {bpm:96,bar:4,pick:0,ch:'CCCCFCDGCCCCFCGC',n:'E4 E4 E4:2 E4 E4 E4:2 E4 G4 C4:1.5 D4:.5 E4:4 F4 F4 F4:1.5 F4:.5 F4 E4 E4 E4:.5 E4:.5 E4 D4 D4 E4 D4:2 G4:2 E4 E4 E4:2 E4 E4 E4:2 E4 G4 C4:1.5 D4:.5 E4:4 F4 F4 F4:1.5 F4:.5 F4 E4 E4 E4:.5 E4:.5 G4 G4 F4 D4 C4:4'},
+ {bpm:92,bar:4,pick:0,ch:'CCGC',n:'G4:1.5 F4:.5 E4 D4 C4 D4 E4 C4 D4:.5 E4:.5 F4:.5 D4:.5 E4:1.5 D4:.5 C4 B3 C4:2'},
+ {bpm:104,bar:3,pick:1,ch:'CFDGEAGC',n:'G3 C4 C4:.5 D4:.5 C4:.5 B3:.5 A3 A3 A3 D4 D4:.5 E4:.5 D4:.5 C4:.5 B3 G3 G3 E4 E4:.5 F4:.5 E4:.5 D4:.5 C4 A3 G3:.5 G3:.5 A3 D4 B3 C4:2'}];
+const NOTE={C:0,D:2,E:4,F:5,G:7,A:9,B:11},CH={C:[48,52,55,59],F:[41,45,48,52],G:[43,47,50,53],D:[50,54,57,60],E:[40,44,47,50],A:[45,48,52,55]};
+const hz=m=>440*2**((m-69)/12);let ac,out,an,timer;
+function tone(f,t,len,type,vol,slide){const o=ac.createOscillator(),v=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+len);v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(vol,t+.02);v.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(v).connect(out);o.start(t);o.stop(t+len)}
+function loop(s,start){const b=60/s.bpm;let t=start,beats=0;
+ for(const x of s.n.split(' ')){const[n,d=1]=x.split(':'),len=d*b;tone(hz(12*(+n[1]+2)+NOTE[n[0]]),t,len*.95,'triangle',.2);t+=len;beats+=+d}
+ [...s.ch].forEach((c,i)=>CH[c].forEach(m=>tone(hz(m+12),start+(s.pick+i*s.bar)*b,s.bar*b,'sine',.06)));
+ for(let j=0;j<beats;j++){if(j%2==0)tone(130,start+j*b,.18,'sine',.5,40);tone(7000,start+(j+.5)*b,.04,'square',.015)}
+ timer=setTimeout(()=>loop(s,t),(t-ac.currentTime-.3)*1000)}
+function stop(){clearTimeout(timer);if(ac)ac.close();ac=null}
+$$('[data-song]').forEach(btn=>btn.onclick=()=>{stop();const s=SONGS[btn.dataset.song];if(!s)return;
+ ac=new (window.AudioContext||window.webkitAudioContext)();out=ac.createBiquadFilter();out.frequency.value=2400;an=ac.createAnalyser();an.fftSize=64;out.connect(an);an.connect(ac.destination);loop(s,ac.currentTime+.1)});
+const vz=$('#viz').getContext('2d'),data=new Uint8Array(32);
+(function draw(){vz.clearRect(0,0,600,60);if(ac)an.getByteFrequencyData(data);else data.fill(8);vz.fillStyle=getComputedStyle(document.documentElement).getPropertyValue('--a');data.forEach((v,i)=>vz.fillRect(i*19,60-v/4.3,13,v/4.3));requestAnimationFrame(draw)})();
+// snowman
+const man=$('#man');
+function check(){if($$('.ball.on').length==3&&$$('.drag.on').length>=3)quest(1)}
+$('#ball').onclick=()=>{const b=$('.ball:not(.on)');if(b)b.classList.add('on');check()};
+$$('[data-p]').forEach(b=>b.onclick=()=>{$('#'+b.dataset.p).classList.toggle('on');check()});
+$('#drip').onclick=()=>{const s=$$('.ball.on').length*10+$$('.drag.on').length*12;$('#dripOut').textContent='drip score '+Math.min(s,100)+'/100: '+(s>70?'ate and left no crumbs 🔥':s>40?'lowkey serving':'bro is cold AND underdressed 🥶')};
+let held,off;const pt=e=>new DOMPoint(e.clientX,e.clientY).matrixTransform(man.getScreenCTM().inverse());
+man.onpointerdown=e=>{held=e.target.closest('.drag');if(!held)return;const p=pt(e);off={x:p.x-(held._x||0),y:p.y-(held._y||0)};man.setPointerCapture(e.pointerId)};
+man.onpointermove=e=>{if(!held)return;const p=pt(e);held._x=p.x-off.x;held._y=p.y-off.y;held.setAttribute('transform',`translate(${held._x} ${held._y})`)};
+man.onpointerup=man.onpointercancel=()=>held=null;
+
+// defend the crib
+let G;
+$('#go').onclick=()=>{$$('.bad').forEach(b=>b.remove());const me=G={t:30,l:3,s:0,wait:0,list:[],last:performance.now()};
+ requestAnimationFrame(function step(now){if(G!==me)return;const dt=Math.min((now-me.last)/1000,.05);me.last=now;me.t-=dt;me.wait-=dt;
+ if(me.wait<0){me.wait=Math.max(.45,1.1-(30-me.t)/40);const e=document.createElement('button');e.className='bad';e.textContent='🥷';e.setAttribute('aria-label','burglar');
+  const side=R()<.5,o={e,x:side?(R()<.5?4:96):R()*100,y:side?R()*100:(R()<.5?5:95)};
+  e.onpointerdown=e.onclick=()=>{if(o.dead||G!==me)return;o.dead=1;me.s++;e.textContent='💥';setTimeout(()=>e.remove(),250);if(me.s==10)quest(2)};
+  me.list.push(o);$('#arena').append(e)}
+ for(const o of me.list){if(o.dead)continue;const dx=50-o.x,dy=50-o.y,d=Math.hypot(dx,dy);o.x+=dx/d*16*dt;o.y+=dy/d*16*dt;o.e.style.left=o.x+'%';o.e.style.top=o.y+'%';if(d<9){o.dead=1;o.e.remove();me.l--}}
+ const over=me.t<=0||me.l<=0;$('#stat').textContent=over?(me.s>=10?'crib defended 😤 ':'they got the cookies 😭 ')+me.s+' bonks':Math.ceil(me.t)+'s · '+me.l+' lives · '+me.s+' bonks';
+ if(over){$$('.bad').forEach(b=>b.remove());$('#go').textContent='🔁 run it back'}else requestAnimationFrame(step)})};
+
+// movie roulette
+const M=[['🏠 Home Alone','one kid, two burglars, the original trap arc','#d9304f','#12936f'],['🧝 Elf','golden retriever energy takes over New York','#3a9d23','#d99a00'],['🚂 The Polar Express','midnight train north. cocoa mandatory','#3b6fe0','#c98a10'],['📮 Klaus','grumpy postman accidentally starts Santa lore','#e0662b','#1c8fa8'],['💚 The Grinch','villain era ends in a glow up','#4f9a12','#d9304f'],['🏡 The Holiday','two women swap homes, both win','#c4497a','#5a78c8']];
+$('#spin').onclick=()=>{const btn=$('#spin');btn.disabled=true;let i=Math.floor(R()*6),k=0;$('#blurb').textContent='';
+ (function roll(){const m=M[++i%6];$('#movie').textContent=m[0];if(++k<20)return setTimeout(roll,40+k*k);$('#blurb').textContent=m[1];const s=document.documentElement.style;s.setProperty('--a',m[2]);s.setProperty('--b',m[3]);btn.disabled=false;quest(3)})()};
+
+// wish tree
+let saved=[];try{saved=JSON.parse(localStorage.getItem('wishes'))||[]}catch{}
+function hang(text){const c=document.createElementNS('http://www.w3.org/2000/svg','circle'),y=50+R()*135,w=(y-25)*.34;
+ Object.entries({cx:100+(R()*2-1)*w,cy:y,r:7,fill:['#ff4d6d','#ffd166','#4cc9f0','#ff9ff3'][Math.floor(R()*4)],tabindex:0}).forEach(([k,v])=>c.setAttribute(k,v));
+ c.onclick=c.onfocus=()=>$('#wishText').textContent='“'+text+'”';$('#tree').append(c)}
+saved.forEach(hang);let last='';
+$('#hang').onclick=()=>{const v=$('#wish').value.trim();if(!v)return $('#wish').focus();last=v;hang(v);saved.push(v);try{localStorage.setItem('wishes',JSON.stringify(saved.slice(-30)))}catch{}$('#wishText').textContent='manifested ✨';$('#wish').value='';quest(4)};
+
+// GitHub Pages only: wishes through GitHub Issues
+const host=location.hostname;
+if(host.endsWith('.github.io')){const user=host.split('.')[0],repo=location.pathname.split('/')[1]||host,path=user+'/'+repo;
+ $('#send').hidden=false;$('#send').onclick=()=>{if(!last)return $('#wish').focus();window.open('https://github.com/'+path+'/issues/new?title='+encodeURIComponent(last),'_blank','noopener')};
+ fetch('https://api.github.com/repos/'+path+'/issues?labels=wish').then(r=>r.ok?r.json():[]).then(l=>l.forEach(i=>hang(i.title))).catch(()=>{})}
+</script>
+</body>
+</html>
